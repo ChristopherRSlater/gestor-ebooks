@@ -1,5 +1,6 @@
 package modelo
-
+// utilizo este pakete para manejar algunos de los errores que se encuentren vacios 
+//cuando el usuario no ingrese caracteres
 import "errors"
 
 // Tema: Errores (Semana 5) — errores "centinela" creados con errors.New.
