@@ -33,7 +33,7 @@ gestor-ebooks/
 
 1. Agregar libro · 2. Listar libros · 3. Buscar por título · 4. Eliminar libro (con confirmación) · 5. Actualizar página de lectura · 6. Marcar como terminado · 7. Reporte general · 0. Salir.
 
-**Única ampliación:** al agregar, se pregunta si es *Libro* o *Audiolibro*. Se añadió el audiolibro para tener una segunda implementación de la interfaz `Contenido` (requisito de la rúbrica). El flujo de las demás opciones no cambia.
+**Única ampliación:** al agregar, se pregunta si es *Libro* o *Audiolibro*. Se añadió el audiolibro para tener una segunda implementación de la interfaz `Contenido`. El flujo de las demás opciones no cambia.
 
 ## Decisiones de diseño
 
