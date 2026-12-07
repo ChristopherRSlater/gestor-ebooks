@@ -7,7 +7,7 @@ Universidad Internacional del Ecudor
 
 Programa de consola escrito en Go que administra una biblioteca personal de libros electrónicos: registrar contenidos, buscarlos, controlar el avance de lectura y ver un reporte general.
 
-Esta versión es la refactorización a **Programación Orientada a Objetos** de la versión funcional anterior (slices paralelos y funciones sueltas). Conserva todas sus funcionalidades. Como Go no tiene clases, se usan **structs con métodos**, **constructores `NewX`**, **campos privados** e **interfaces**.
+Este proyecto es realizado teniendo en mente lo que es **Programación Orientada a Objetos** Esta version Conserva todas sus funcionalidades mencionadas en el autonomo 1. Como Go no tiene clases, se usan **structs con métodos**, **constructores `NewX`**, **campos privados** e **interfaces**.
 
 **Alcance:** menú en consola, validación de datos, registro, búsqueda, eliminación, avance de lectura y reporte. Los datos viven en memoria mientras el programa está abierto (no hay base de datos ni archivos).
 
