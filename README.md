@@ -1,7 +1,7 @@
 # Sistema de Gestión de Libros Electrónicos (e-books) — versión POO
 
-Proyecto del **Autónomo 1** — Programación Orientada a Objetos en Go
-Universidad Internacional del Ecuador
+Proyecto del **Autónomo 1 y Autonomo 2** — Programación Orientada a Objetos en Go
+Universidad Internacional del Ecudor 
 
 ## Descripción
 
