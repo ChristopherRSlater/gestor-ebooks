@@ -71,8 +71,6 @@ func (l Libro) Progreso() float64 { ... }        // solo lee → valor
 func (l *Libro) SetActual(actual int) error { ... } // modifica → puntero
 ```
 
-> Nota: mezclar ambos receptores en un mismo tipo es válido en Go y es justo lo que pide el tema (Semana 4). El tipo que se guarda en la biblioteca es `*Libro`, cuyo conjunto de métodos incluye los de valor y los de puntero.
-
 ### 3. ¿Por qué slice o map?
 
 | Estructura | Dónde | Razón |
