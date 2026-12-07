@@ -1,8 +1,7 @@
 // Sistema de Gestión de Libros Electrónicos (e-books)
-// Autónomo 1 — Programación Orientada a Objetos en Go
+// Autónomo 1 y 2 — Materia: Programación Orientada a Objetos en Go
 //
-// Programa de consola organizado con POO: structs con métodos, campos
-// privados, errores explícitos e interfaces.
+// Programa de consola organizado con POO: structs con métodos, campos privados, errores explícitos e interfaces.
 package main
 
 import (
@@ -17,10 +16,8 @@ import (
 )
 
 // App reúne lo que necesita el menú: la biblioteca y la consola.
-//
 // Tema: Struct con métodos (Semana 4). Las funciones sueltas del menú
-// (opcionAgregar, opcionBuscar...) pasan a ser métodos de App, así ya no hay
-// que pasarles los datos como parámetros en cada llamada.
+// (opcionAgregar, opcionBuscar) pasan a ser métodos de App, así ya no hay que pasarles los datos como parámetros en cada llamada.
 type App struct {
 	biblio *biblioteca.Biblioteca
 	con    *consola.Consola
@@ -35,10 +32,10 @@ func NewApp() (*App, error) {
 	return a, nil
 }
 
-// cargarEjemplos agrega 3 libros (los mismos de la versión funcional) y un
+// cargarEjemplos agrega 3 libros de ejemplo y un
 // audiolibro, para poder probar el programa rápidamente.
 func (a *App) cargarEjemplos() error {
-	// Tema: Función anónima y closure (Semana 2). Esta función recuerda "a" y
+	// Tema: Función anónima y closure (Tema visto en la Semana 2). Esta función recuerda "a" y
 	// evita repetir tres veces el mismo bloque de crear, avanzar y agregar.
 	agregarLibro := func(titulo, autor string, paginas, actual int) error {
 		libro, err := modelo.NewLibro(titulo, autor, paginas)
@@ -104,7 +101,7 @@ func (a *App) Ejecutar() error {
 		}
 		a.con.Mostrar()
 
-		// Tema: switch (Semana 1).
+		// Tema: switch visto en la (Semana 2).
 		switch opcion {
 		case 1:
 			err = a.agregar()
@@ -143,7 +140,7 @@ func (a *App) Ejecutar() error {
 
 // imprimir escribe un mensaje en pantalla y revisa el error de escritura.
 // Se usa solo en main(), donde puede no existir una Consola todavía; si
-// escribir falla no hay otro lugar donde avisar, así que se termina con código 1.
+// escribir falla no hay otro lugar donde avisar, así que se termina con código.
 func imprimir(texto string) {
 	if _, err := fmt.Println(texto); err != nil {
 		os.Exit(1)
@@ -167,7 +164,7 @@ func (a *App) mostrarMenu() {
 	a.con.Separador()
 }
 
-// agregar pide los datos de un libro o audiolibro nuevo y lo registra.
+// agregar pide los datos de un libro o audiolibro nuevo y lo guarda.
 func (a *App) agregar() error {
 	a.con.Mostrar("--- Agregar libro ---")
 	tipo, err := a.con.LeerEnteroEnRango("Tipo (1 = Libro, 2 = Audiolibro): ", 1, 2)
@@ -183,7 +180,7 @@ func (a *App) agregar() error {
 		return err
 	}
 
-	// nuevo es la interfaz: puede guardar un *Libro o un *Audiolibro.
+	// nuevo es la interfaz: puede guardar un Libro o un Audiolibro.
 	var nuevo modelo.Contenido
 
 	if tipo == 1 {
@@ -222,7 +219,7 @@ func (a *App) agregar() error {
 	return nil
 }
 
-// listar imprime todos los contenidos en forma de tabla.
+// listar imprime todos los contenidos en forma de la tabla.
 func (a *App) listar() error {
 	if a.biblio.Cantidad() == 0 {
 		a.con.Mostrar("  (No hay libros registrados todavía)")
@@ -244,7 +241,7 @@ func (a *App) listar() error {
 			estado = "Terminado"
 		}
 		tamano := fmt.Sprintf("%d %s", c.Total(), c.Unidad())
-		// %-26.25s corta el texto para que quepa en la columna.
+		// %-26.25s corta el texto para que quepa demtrp de la columna.
 		a.con.Mostrar(fmt.Sprintf("%-4d %-26.25s %-18.17s %-11s %-13s %-10s",
 			i+1, c.Titulo(), c.Autor(), c.Tipo(), tamano, estado))
 	}
