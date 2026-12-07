@@ -126,7 +126,7 @@ type Contenido interface {
 
 En la versión funcional del Autónomo 1 ya había un punto de unión claro: todo contenido necesita **título, autor, tamaño total y avance**, y las mismas operaciones (calcular progreso, saber si terminó, cambiar el avance). Ahí se previó que una segunda forma de contenido (el audiolibro) compartiría esas operaciones. Por eso `Contenido` agrupa solo lo que `Libro` y `Audiolibro` tienen en común, y la `Biblioteca` guarda `[]Contenido` en vez de `[]Libro`. Si mañana se agrega una revista o un podcast, solo hay que crear el struct nuevo con esos métodos; la biblioteca y el menú no cambian.
 
-## Cumplimiento de la rúbrica
+## Partes del codigo especifico donde se cumple dicha necesidad 
 
 | Criterio | Dónde se cumple |
 |---|---|
@@ -135,7 +135,7 @@ En la versión funcional del Autónomo 1 ya había un punto de unión claro: tod
 | Avance funcional | `go build ./...` compila; las 7 opciones del menú funcionan (se muestran en el video) |
 | Encapsulación | Campos en minúscula; `Titulo()` / `SetTitulo()`; setters con receptor puntero que validan (`modelo/libro.go`) |
 | Errores e interfaces | `if err != nil` en todos los llamadores; `errors.New`, `%w`, `errors.Is`; interfaz `Contenido` con `Libro` y `Audiolibro` usada en `Biblioteca.Agregar` y en el menú |
-| Comentarios | Cada elemento exportado está documentado; comentarios `// Tema: ... (Semana N)` y del porqué en las partes complejas |
+| Comentarios | Cada elemento exportado está documentado; comentarios `// Tema: ... (Semana N)` y del porqué en las partes complejas | -- algo mencionaddo por el profe en clase
 
 ## Temas de las Semanas 1 a 6 aplicados
 
