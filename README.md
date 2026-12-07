@@ -49,7 +49,6 @@ gestor-ebooks/
 | `Consola` | Reemplaza las funciones de `utilidades` y la variable global `lector`; ahora el lector es un campo privado. |
 | `App` (en `main.go`) | Reemplaza las funciones `opcionAgregar`, `opcionBuscar`, etc., que recibían los cuatro slices en cada llamada. |
 
-No se crearon `Usuario` ni `Prestamo`: la versión original no los tenía y agregarlos sería inventar funcionalidades.
 
 ### 2. ¿Por qué receptor de valor o de puntero?
 
